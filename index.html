@@ -34,7 +34,18 @@
         <button class="gold" id="signup">Create account</button>
         <button class="secondary" id="login">Login</button>
       </div>
+<button type="button" onclick="showForgotPassword()">
+  Forgot Password?
+</button>
 
+<div id="forgotBox" style="display:none;">
+  <h3>Reset Password</h3>
+  <input id="forgotEmail" type="email" placeholder="Registered Gmail">
+  <button type="button" onclick="sendResetEmail()">
+    Send Reset Link
+  </button>
+  <p id="forgotMessage"></p>
+</div>
       <p id="authMessage" class="notice"></p>
     </section>
 
