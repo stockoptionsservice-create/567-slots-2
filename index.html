@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>567 SLOTS 2</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100b24;color:white;font-family:Arial,sans-serif}
+header{padding:18px;background:#21143e;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:900;color:#ffd45e}
+.wallet{background:#392456;padding:12px;border-radius:20px}
+main{max-width:520px;margin:auto;padding:15px}
+.hero{padding:25px;border-radius:20px;background:linear-gradient(120deg,#6425a0,#e13d91,#e99b36);text-align:center}
+.hero h1{margin:0;font-size:29px}
+.hero p{font-size:13px}
+h2{font-size:19px}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.game{background:#24183f;border:1px solid #68468b;border-radius:17px;padding:17px;color:white;text-align:left;cursor:pointer}
+.game span{font-size:35px;display:block}
+.game b{display:block;margin-top:8px;font-size:16px}
+.game small{color:#c9b8df}
+.panel{background:#211638;padding:20px;border-radius:20px;margin-top:17px;text-align:center;border:1px solid #67468a}
+.reels{display:flex;justify-content:center;gap:9px;margin:20px 0}
+.reel{background:white;color:#211638;border-radius:13px;width:75px;height:75px;display:grid;place-items:center;font-size:37px}
+button{cursor:pointer}
+.btn{border:0;border-radius:12px;padding:13px 20px;background:linear-gradient(90deg,#ffe48a,#ffb52f);font-weight:bold;font-size:15px;margin:5px}
+.btn2{background:#49316d;color:white;border:1px solid #8b68ac}
+#message{min-height:28px;color:#65e9d4;font-weight:bold;margin-top:12px}
+.info{color:#c9b8df;font-size:12px}
+footer{text-align:center;color:#a99bbd;font-size:11px;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ 567 SLOTS 2</div>
+<div class="wallet">🪙 <b id="balance">1000</b></div>
+</header>
+<main>
+<div class="hero">
+<h1>567 GAME ZONE</h1>
+<p>PLAY • SPIN • ENJOY</p>
+<b>WELCOME TO 567 SLOTS 2</b>
+</div>
+
+<h2>🎮 Choose Your Game</h2>
+<div class="games">
+<button class="game" onclick="selectGame('slots')"><span>🎰</span><b>Lucky Slots</b><small>Match symbols</small></button>
+<button class="game" onclick="selectGame('wheel')"><span>🎡</span><b>Lucky Wheel</b><small>Spin the wheel</small></button>
+<button class="game" onclick="selectGame('fish')"><span>🐠</span><b>Fishing Game</b><small>Catch a fish</small></button>
+<button class="game" onclick="selectGame('crash')"><span>🚀</span><b>Rocket Run</b><small>Multiplier game</small></button>
+</div>
+
+<div class="panel">
+<h2 id="gameTitle">🎰 Lucky Slots</h2>
+<div class="reels">
+<div class="reel" id="r1">🍒</div>
+<div class="reel" id="r2">⭐</div>
+<div class="reel" id="r3">💎</div>
+</div>
+<p>Bet: <b id="bet">50</b> virtual coins</p>
+<button class="btn2 btn" onclick="changeBet(-10)">−</button>
+<button class="btn2 btn" onclick="changeBet(10)">+</button>
+<br>
+<button class="btn" id="playButton" onclick="play()">PLAY NOW</button>
+<div id="message">Welcome! Choose a game and play.</div>
+</div>
+
+<div class="panel">
+<h2>👤 Player Wallet</h2>
+<p>Virtual Coins: <b id="wallet">1000</b></p>
+<p class="info">Demo player · Browser-only balance</p>
+<button class="btn btn2" onclick="bonus()">🎁 Daily Demo Bonus</button>
+</div>
+</main>
+<footer>
+567 SLOTS 2 · VIRTUAL COIN GAME<br>
+No real-money deposits, betting or withdrawals.
+</footer>
+
+<script>
+let balance=1000;
+let bet=50;
+let current='slots';
+let busy=false;
+let bonusUsed=false;
+
+const symbols=['🍒','🍋','🔔','⭐','💎','7️⃣','🍀'];
+const titles={
+slots:'🎰 Lucky Slots',
+wheel:'🎡 Lucky Wheel',
+fish:'🐠 Fishing Game',
+crash:'🚀 Rocket Run'
+};
+
+function update(){
+document.getElementById('balance').textContent=balance;
+document.getElementById('wallet').textContent=balance;
+document.getElementById('bet').textContent=bet;
+document.getElementById('playButton').disabled=busy||balance<bet;
+}
+
+function selectGame(game){
+current=game;
+document.getElementById('gameTitle').textContent=titles[game];
+document.getElementById('message').textContent='Selected '+titles[game];
+update();
+}
+
+function changeBet(n){
+if(busy)return;
+bet=Math.max(10,Math.min(200,bet+n));
+update();
+}
+
+function play(){
+if(busy||balance<bet)return;
+busy=true;
+balance-=bet;
+update();
+document.getElementById('message').textContent='Game running...';
+
+let count=0;
+let timer=setInterval(()=>{
+document.getElementById('r1').textContent=symbols[Math.floor(Math.random()*7)];
+document.getElementById('r2').textContent=symbols[Math.floor(Math.random()*7)];
+document.getElementById('r3').textContent=symbols[Math.floor(Math.random()*7)];
+count++;
+if(count>=12){
+clearInterval(timer);
+finish();
+}
+},100);
+}
+
+function finish(){
+let a=document.getElementById('r1').textContent;
+let b=document.getElementById('r2').textContent;
+let c=document.getElementById('r3').textContent;
+let win=0;
+
+if(current==='slots'){
+if(a===b&&b===c)win=bet*8;
+else if(a===b||b===c||a===c)win=bet*2;
+}
+if(current==='wheel'){
+let n=Math.random();
+win=n>.85?bet*5:n>.45?bet*2:0;
+document.getElementById('r1').textContent='🎡';
+document.getElementById('r2').textContent=n>.85?'💎':n>.45?'⭐':'🍋';
+document.getElementById('r3').textContent='🎡';
+}
+if(current==='fish'){
+win=Math.random()>.45?bet*2:0;
+document.getElementById('r1').textContent='🐠';
+document.getElementById('r2').textContent='🐟';
+document.getElementById('r3').textContent='🪸';
+}
+if(current==='crash'){
+let multiplier=1+Math.random()*4;
+win=multiplier>2.7?Math.floor(bet*multiplier):0;
+document.getElementById('r1').textContent='🚀';
+document.getElementById('r2').textContent=multiplier.toFixed(1)+'x';
+document.getElementById('r3').textContent=win?'🪙':'💥';
+}
+
+balance+=win;
+busy=false;
+document.getElementById('message').textContent=
+win?'🎉 WON '+win+' VIRTUAL COINS!':'No win. Try again!';
+update();
+}
+
+function bonus(){
+if(bonusUsed){
+document.getElementById('message').textContent='Daily demo bonus already claimed.';
+return;
+}
+balance+=100;
+bonusUsed=true;
+document.getElementById('message').textContent='🎁 100 virtual coins added!';
+update();
+}
+update();
+</script>
+</body>
+</html>
