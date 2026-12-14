@@ -1,68 +1,28 @@
 
-const $ = (id) => document.getElementById(id);
-
-let supabaseClient;
-let session = null;
-let busy = false;
-
-async function api(path, body = {}) {
-  const response = await fetch("/api/" + path, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": "Bearer " + session.access_token
-    },
-    body: JSON.stringify(body)
-  });
-
-  const data = await response.json();
-  if (!response.ok) throw new Error(data.error || "Request failed");
-  return data;
-}
-
-async function refreshProfile() {
-  const { data, error } = await supabaseClient
-    .from("profiles")
-    .select("username, coins, role")
-    .eq("id", session.user.id)
-    .single();
-
-  if (error) throw error;
-
-  $("balance").textContent = "Coins: " + data.coins;
-  $("welcome").textContent = "Welcome " + (data.username || "Player");
-}
-
-async function showSession(newSession) {
-  session = newSession;
-  $("auth").hidden = !!session;
-  $("gameArea").hidden = !session;
-
-  if (session) {
-    try {
-      await refreshProfile();
-      await loadHistory();
-    } catch (error) {
-      $("message").textContent = error.message;
-    }
+    await refreshProfile();
+    await loadHistory();
+    renderCategories();
+    renderGames();
+  } catch (error) {
+    $("authMessage").textContent = error.message;
   }
 }
 
 async function signup() {
-  const email = $("email").value.trim();
-  const password = $("password").value;
-
   try {
-    const { data, error } = await supabaseClient.auth.signUp({
-      email, password
+    const { data, error } = await sb.auth.signUp({
+      email: $("email").value.trim(),
+      password: $("password").value
     });
+
     if (error) throw error;
 
-    $("authMessage").textContent = data.session
-      ? "Account created!"
-      : "Account created. Check your email to confirm, then log in.";
-
-    if (data.session) await showSession(data.session);
+    if (data.session) {
+      await enterApp(data.session);
+    } else {
+      $("authMessage").textContent =
+        "Account created. Please confirm your email and login.";
+    }
   } catch (error) {
     $("authMessage").textContent = error.message;
   }
@@ -70,84 +30,71 @@ async function signup() {
 
 async function login() {
   try {
-    const { data, error } = await supabaseClient.auth.signInWithPassword({
+    const { data, error } = await sb.auth.signInWithPassword({
       email: $("email").value.trim(),
       password: $("password").value
     });
+
     if (error) throw error;
-    await showSession(data.session);
+    await enterApp(data.session);
   } catch (error) {
     $("authMessage").textContent = error.message;
   }
 }
 
-async function play(game) {
-  if (!session || busy) return;
-  busy = true;
-  $("result").textContent = "Playing...";
-  document.querySelectorAll("[data-game]").forEach(b => b.disabled = true);
-
-  try {
-    const data = await api("play", { game, bet: 10 });
-    $("result").textContent =
-      data.message + " | Net: " + data.net_change + " coins";
-    await refreshProfile();
-    await loadHistory();
-  } catch (error) {
-    $("result").textContent = error.message;
-  } finally {
-    busy = false;
-    document.querySelectorAll("[data-game]").forEach(b => b.disabled = false);
-  }
-}
-
-async function claimBonus() {
-  try {
-    const data = await api("daily-bonus");
-    $("message").textContent = data.message;
-    await refreshProfile();
-  } catch (error) {
-    $("message").textContent = error.message;
-  }
-}
-
-async function loadHistory() {
-  const { data, error } = await supabaseClient
-    .from("game_history")
-    .select("game, bet, payout, created_at")
-    .order("created_at", { ascending: false })
-    .limit(10);
-
-  if (error) throw error;
-
-  $("history").innerHTML = "";
-  data.forEach(item => {
-    const row = document.createElement("div");
-    row.textContent =
-      item.game + " · Bet " + item.bet +
-      " · Payout " + item.payout +
-      " · " + new Date(item.created_at).toLocaleString();
-    $("history").appendChild(row);
-  });
-
-  if (!data.length) $("history").textContent = "No games played yet.";
-}
-
 async function logout() {
-  await supabaseClient.auth.signOut();
-  await showSession(null);
+  await sb.auth.signOut();
+  await enterApp(null);
+  $("authMessage").textContent = "Logged out.";
 }
 
-async function start() {
+async function dailyBonus() {
   try {
-    const configResponse = await fetch("/api/config");
-    const config = await configResponse.json();
+    const result = await api("daily-bonus");
+    message(result.message || "Daily bonus request completed.");
+    await refreshProfile();
+  } catch (error) {
+    message(error.message);
+  }
+}
 
-    if (!config.supabaseUrl || !config.supabaseAnonKey) {
-      throw new Error("Supabase configuration is missing on server.");
+async function shareGame() {
+  try {
+    if (navigator.share) {
+      await navigator.share({
+        title: "567 SLOTS 2",
+        url: location.href
+      });
+    } else {
+      await navigator.clipboard.writeText(location.href);
+      alert("Link copied.");
     }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      alert("Unable to share link.");
+    }
+  }
+}
 
-    supabaseClient = window.supabase.createClient(
+async function adminOverview() {
+  try {
+    const result = await api("admin/overview");
+    $("adminOutput").textContent =
+      JSON.stringify(result, null, 2);
+  } catch (error) {
+    $("adminOutput").textContent =
+      "Admin API not ready: " + error.message;
+  }
+}
+
+async function startApp() {
+  try {
+    const response = await fetch("/api/config");
+    if (!response.ok) throw new Error("Server configuration unavailable.");
+
+    const config = await response.json();
+
+    sb = window.supabase.createClient(
       config.supabaseUrl,
       config.supabaseAnonKey
     );
@@ -155,23 +102,30 @@ async function start() {
     $("signup").onclick = signup;
     $("login").onclick = login;
     $("logout").onclick = logout;
-    $("bonusButton").onclick = claimBonus;
-    $("historyButton").onclick = loadHistory;
+    $("dailyBtn").onclick = dailyBonus;
+    $("playNow").onclick = playGame;
+    $("search").oninput = renderGames;
+    $("shareBtn").onclick = shareGame;
+    $("adminRefresh").onclick = adminOverview;
 
-    document.querySelectorAll("[data-game]").forEach(button => {
-      button.onclick = () => play(button.dataset.game);
+    $("closeGame").onclick = () => {
+      $("gamePanel").hidden = true;
+    };
+
+    $("historyBtn").onclick = () => {
+      loadHistory().catch(error => message(error.message));
+    };
+
+    const { data } = await sb.auth.getSession();
+    await enterApp(data.session);
+
+    sb.auth.onAuthStateChange((_event, newSession) => {
+      enterApp(newSession);
     });
 
-    const { data } = await supabaseClient.auth.getSession();
-    await showSession(data.session);
-
-    supabaseClient.auth.onAuthStateChange((_event, newSession) => {
-      session = newSession;
-      showSession(newSession);
-    });
   } catch (error) {
     $("authMessage").textContent = error.message;
   }
 }
 
-start();
+document.addEventListener("DOMContentLoaded", startApp);
