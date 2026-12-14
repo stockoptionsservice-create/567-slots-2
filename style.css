@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>567 SLOTS 2</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">🎰 567 SLOTS 2</div>
+    <div id="balance">Coins: --</div>
+  </header>
+
+  <main>
+    <section id="auth" class="panel">
+      <h2>Welcome Player</h2>
+      <input id="email" type="email" placeholder="Email address">
+      <input id="password" type="password" placeholder="Password (6+ characters)">
+      <button id="signup">Create Account</button>
+      <button id="login" class="secondary">Login</button>
+      <p id="authMessage"></p>
+    </section>
+
+    <section id="gameArea" hidden>
+      <div class="panel">
+        <h2 id="welcome">Welcome!</h2>
+        <p>Play with virtual coins. No real-money betting.</p>
+        <button id="bonusButton">Claim Daily Bonus (+100)</button>
+        <button id="logout" class="secondary">Logout</button>
+        <p id="message"></p>
+      </div>
+
+      <h2>Choose Your Game</h2>
+      <div class="games">
+        <article class="game">
+          <div class="emoji">🎰</div>
+          <h3>Lucky Slots</h3>
+          <p>Try your luck with three symbols.</p>
+          <button data-game="slots">Play Slots</button>
+        </article>
+        <article class="game">
+          <div class="emoji">🎡</div>
+          <h3>Lucky Wheel</h3>
+          <p>Spin for a virtual coin reward.</p>
+          <button data-game="wheel">Spin Wheel</button>
+        </article>
+        <article class="game">
+          <div class="emoji">🐟</div>
+          <h3>Fishing Game</h3>
+          <p>Try to catch a virtual prize.</p>
+          <button data-game="fishing">Go Fishing</button>
+        </article>
+        <article class="game">
+          <div class="emoji">🚀</div>
+          <h3>Rocket Run</h3>
+          <p>Play a simple virtual rocket game.</p>
+          <button data-game="rocket">Launch Rocket</button>
+        </article>
+      </div>
+
+      <section class="panel result">
+        <h2>Game Result</h2>
+        <div id="result">Choose a game to start.</div>
+      </section>
+
+      <section class="panel">
+        <h2>Recent Game History</h2>
+        <button id="historyButton" class="secondary">Refresh History</button>
+        <div id="history"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer>567 SLOTS 2 · Virtual Coins Only</footer>
+  <script src="app.js"></script>
+</body>
+</html>
