@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#041a14"><title>567 SLOTS 2 · Emerald Temple</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="bg-glow"></div><div class="sparkles" aria-hidden="true"></div>
+<section id="authScreen" class="auth-screen screen">
+  <div class="auth-art"><div class="auth-emblem">♛</div><div class="auth-brand">567 <span>SLOTS 2</span></div><div class="auth-sub">EMERALD TEMPLE · TREASURE WORLD</div>
+    <div class="auth-card"><div class="gem-mark">◆</div><div class="eyebrow">WELCOME, PLAYER</div><h1>ENTER THE<br><span>GOLDEN WORLD</span></h1><p class="muted">Sign in to continue your adventure</p>
+      <label for="phone">MOBILE NUMBER</label><input id="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210">
+      <button class="gold-btn full" id="sendOtpBtn">SEND OTP <span>➜</span></button>
+      <label for="otp">SMS VERIFICATION CODE</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter your OTP">
+      <label for="playerName">PLAYER NAME <small>(NEW PLAYERS)</small></label><input id="playerName" maxlength="24" placeholder="Your display name">
+      <button class="gold-btn full primary" id="verifyBtn">VERIFY & ENTER <span>✦</span></button>
+      <button class="text-btn" id="forgotBtn">Need help signing in?</button><p id="authMessage" class="message" aria-live="polite"></p>
+    </div><p class="safety-note">VIRTUAL COINS ONLY · JUST FOR FUN · NO CASH VALUE</p>
+  </div>
+</section>
+<main id="app" class="app-shell screen" hidden>
+  <header class="topbar"><a class="mini-brand" href="#home"><span class="brand-crown">♛</span><span>567 <b>SLOTS 2</b><small>EMERALD TEMPLE</small></span></a>
+    <div class="top-actions"><div class="player-chip"><span class="online-dot"></span><span id="welcome">PLAYER</span></div><div class="coin-chip"><span>◆</span><b id="coins">1,000</b><small>COINS</small></div><button id="soundBtn" class="round-icon" aria-label="Toggle sound">♫</button><button id="logoutBtn" class="round-icon" aria-label="Log out">↪</button></div>
+  </header>
+  <section class="hero-card" id="home"><div class="hero-overlay"></div><div class="hero-content"><div class="eyebrow"><span class="pulse"></span> THE LEGEND BEGINS HERE</div><h1>ENTER THE<br><em>EMERALD TEMPLE</em></h1><p>Discover legendary rooms, collect virtual treasures<br class="desktop-only"> and enjoy your next adventure.</p><button id="dailyBtn" class="gold-btn hero-btn">✦ CLAIM DAILY TREASURE <span>➜</span></button></div><div class="hero-jackpot"><span class="jackpot-label">TEMPLE TREASURE</span><strong>567,000</strong><span class="jackpot-sub">✧ VIRTUAL COINS ✧</span><div class="jackpot-gem">◆</div></div><div class="hero-bottom"><span>✦ 5 FEATURED WORLDS</span><span>✦ DAILY VIRTUAL REWARDS</span><span>✦ PLAY FOR FUN</span></div></section>
+  <section class="stats-row"><div class="stat-card"><span class="stat-icon">◆</span><div><small>YOUR TREASURE</small><b id="coinTotal">1,000</b></div></div><div class="stat-card"><span class="stat-icon">♜</span><div><small>ROUNDS PLAYED</small><b id="played">0</b></div></div><div class="stat-card"><span class="stat-icon">✧</span><div><small>GAME WORLDS</small><b>05</b></div></div></section>
+  <section class="games-section" id="gamesSection"><div class="section-heading"><div><div class="eyebrow">CHOOSE YOUR DESTINATION</div><h2>FEATURED <span>WORLDS</span></h2></div><div class="live-tag"><i></i> ALL WORLDS READY</div></div><div id="games" class="games-grid"></div></section>
+  <section class="content-grid"><article class="panel leaderboard-panel"><div class="panel-heading"><div><small>TEMPLE CHAMPIONS</small><h2>♛ LEADERBOARD</h2></div><span class="panel-gem">◆</span></div><div id="leaderboard" class="leaderboard">Sign in to load rankings.</div></article><article class="panel daily-panel"><div class="daily-art">🎁</div><div class="eyebrow">A GIFT EVERY DAY</div><h2>DAILY <span>TREASURE</span></h2><p>Return each day and collect 100 virtual coins for your next adventure.</p><button id="dailyBtn2" class="gold-btn full">CLAIM 100 COINS ✦</button></article></section>
+  <section id="recordsPanel" class="panel records-panel"><div class="panel-heading"><div><small>YOUR ADVENTURE LOG</small><h2>RECENT <span>ROUNDS</span></h2></div><span class="panel-gem">▤</span></div><div id="records">No games played yet.</div></section>
+  <nav class="bottom-nav"><button class="active" data-tab="home"><span>⌂</span><small>HOME</small></button><button data-tab="bank"><span>◆</span><small>COINS</small></button><button data-tab="game"><span>♜</span><small>GAMES</small></button><button data-tab="earn"><span>✧</span><small>REWARDS</small></button><button data-tab="records"><span>▤</span><small>RECORDS</small></button></nav>
+  <footer class="footer-note">567 SLOTS 2 · A VIRTUAL COIN ENTERTAINMENT GAME · NO REAL-MONEY PLAY</footer>
+</main>
+<div id="gameModal" class="modal" hidden><section class="game-window"><button id="closeGame" class="close-btn" aria-label="Close">✕</button><div class="eyebrow">567 SLOTS 2 · GAME ROOM</div><h2 id="gameTitle">GAME</h2><div id="gameArt" class="game-art">✦</div><p id="gameMessage">Ready for a fun round?</p><button id="playBtn" class="gold-btn primary full">PLAY · 10 VIRTUAL COINS</button><p class="fineprint">Virtual coins have no cash value. For entertainment only.</p></section></div>
+<div id="toast" class="toast" role="status"></div><script src="app.js"></script>
+</body></html>
